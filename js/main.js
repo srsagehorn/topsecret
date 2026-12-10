@@ -46,9 +46,19 @@
       if (!en.isIntersecting) return;
       en.target.classList.add('in-view');
       io.unobserve(en.target);
-      if (en.target.classList.contains('terr-map')) document.dispatchEvent(new Event('territory:visible'));
     }), { threshold: 0.2 });
     reveals.forEach(el => io.observe(el));
+
+    // Territory map: start the county wave only once most of the map is on screen
+    const map = document.querySelector('.terr-map');
+    if (map) {
+      const mapIO = new IntersectionObserver(entries => entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        mapIO.disconnect();
+        document.dispatchEvent(new Event('territory:visible'));
+      }), { threshold: 0.55 });
+      mapIO.observe(map);
+    }
   } else {
     reveals.forEach(el => el.classList.add('in-view'));
     document.dispatchEvent(new Event('territory:visible'));

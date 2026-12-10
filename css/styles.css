@@ -346,3 +346,22 @@ a.doc-row span:last-child { color: var(--brand); font-family: var(--head); font-
   .tcard-info h3 { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .tcard *, .tcard::after { transition: none !important; } }
+
+/* ---------- Home header logo: no glow over the video, glow once the header turns black ---------- */
+.logo-link.swap { position: relative; }
+.logo-link.swap .site-logo { transition: opacity .35s ease; }
+.logo-link.swap .logo-plain { position: absolute; left: 0; top: 0; }
+.logo-link.swap .site-logo:not(.logo-plain) { opacity: 0; }
+.site-header.solid .logo-link.swap .site-logo:not(.logo-plain) { opacity: 1; }
+.site-header.solid .logo-link.swap .logo-plain { opacity: 0; }
+
+/* ---------- Phone tweaks: taller video, centered manufacturer logos ---------- */
+@media (max-width: 760px) {
+  .hero-video { height: 680px; height: min(88svh, 760px); min-height: 560px; }
+  .mfr-logo { justify-content: center; }
+  .mfr-logo img { margin: 0 auto; }
+}
+
+/* Roof explorer: no transform easing while the page is scrolling, so the layers track the scroll smoothly */
+.roof.scrolling .layer { transition: filter .3s, opacity .3s; }
+.roof .layer { will-change: transform; }

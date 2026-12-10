@@ -58,13 +58,22 @@
     show('mem');
   }));
 
-  // Layers spread apart as the section moves up the screen
+  // Layers spread apart as the section moves up the screen.
+  // Updates once per frame, and turns off the layers' easing while scrolling so they don't lag and jitter.
+  let ticking = false, idle;
   const explode = () => {
+    ticking = false;
     const r = section.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.9)));
-    roof.style.setProperty('--gap', (reduce ? 54 : 6 + p * 52) + 'px');
+    roof.style.setProperty('--gap', (reduce ? 54 : Math.round((6 + p * 52) * 2) / 2) + 'px');
   };
-  addEventListener('scroll', explode, { passive: true });
-  addEventListener('resize', explode);
+  const onScroll = () => {
+    roof.classList.add('scrolling');
+    clearTimeout(idle);
+    idle = setTimeout(() => roof.classList.remove('scrolling'), 160);
+    if (!ticking) { ticking = true; requestAnimationFrame(explode); }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
   explode();
 })();
