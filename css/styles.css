@@ -371,3 +371,18 @@ a.doc-row span:last-child { color: var(--brand); font-family: var(--head); font-
 .line-card .lc-top img { max-width: 64%; max-height: 92px; }
 @media (max-width: 760px) { .line-card .lc-top { height: 200px; } }
 .ext-arrow { width: .8em; height: .8em; vertical-align: -.05em; margin-left: .15em; }
+
+/* Territory on phones: map + text + button on one screen */
+@media (max-width: 760px) {
+  .territory { padding: 24px 20px 28px; }
+  .terr-grid { gap: 14px; }
+  .terr-map { max-width: 330px; }
+  .terr-copy h2 { margin-bottom: 10px; }
+  .terr-copy .btn { margin-top: 12px !important; }
+}
+
+/* Territory on phones: exactly one screen (below the header), content centered */
+@media (max-width: 760px) {
+  .territory { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 96px; padding-bottom: 32px; box-sizing: border-box; }
+  .territory .terr-grid { width: 100%; gap: 22px; }
+}

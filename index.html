@@ -12,28 +12,13 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/video/chicago-sunset-poster.jpg">
   <meta name="theme-color" content="#000000">
-<!-- Tab icon: black "S" for light mode, white "S" for dark mode. The script below picks one and switches if the mode changes. -->
-<link rel="icon" type="image/png" href="assets/img/favicon.png" id="favicon">
-<script>
-(function () {
-  var mq = window.matchMedia && matchMedia("(prefers-color-scheme: light)");
-  if (!mq) return;
-  function setIcon() {
-    var old = document.getElementById("favicon");
-    var link = document.createElement("link");
-    link.id = "favicon"; link.rel = "icon"; link.type = "image/png";
-    link.href = (mq.matches ? "assets/img/favicon-light.png" : "assets/img/favicon.png") + "?v=3";
-    old.parentNode.replaceChild(link, old);
-  }
-  setIcon();
-  if (mq.addEventListener) mq.addEventListener("change", setIcon); else if (mq.addListener) mq.addListener(setIcon);
-})();
-</script>
+<!-- Tab icon: white "S" with a dark outline, readable on light and dark browser tabs -->
+<link rel="icon" type="image/png" href="assets/img/favicon-outline.png?v=4">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1796928866">
+  <link rel="stylesheet" href="css/styles.css?v=1796930214">
   <script>document.documentElement.classList.add('js');</script>
   </head>
   <body data-page="home">
@@ -67,7 +52,7 @@
   <section class="territory" id="territory">
     <div class="wrap terr-grid">
       <div class="terr-map reveal">
-        <svg id="terrMap" viewBox="0 0 520 760" role="img" aria-label="Map of OuterShell's territory: 23 counties in northern Illinois and Lake, Porter and LaPorte counties in northwest Indiana"></svg>
+        <svg id="terrMap" viewBox="10 112 500 536" role="img" aria-label="Map of OuterShell's territory: 23 counties in northern Illinois and Lake, Porter and LaPorte counties in northwest Indiana"></svg>
         <div id="terrTip" class="terr-tip" aria-hidden="true"></div>
       </div>
       <div class="terr-copy reveal">
@@ -131,7 +116,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-<script src="js/map.js?v=1796923718"></script>
+<script src="js/map.js?v=1796930091"></script>
 <script src="js/main.js?v=1796926340"></script>
 </body>
 </html>

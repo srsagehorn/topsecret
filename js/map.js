@@ -50,14 +50,20 @@
       })
       .on('mouseleave', () => { tip.style.opacity = 0; });
 
-    svg.append('g').selectAll('path').data(states).join('path').attr('d', path).attr('class', 'state');
-    const label = (txt, lonlat) => { const [x, y] = proj(lonlat); svg.append('text').attr('x', x).attr('y', y).attr('class', 'st-label').text(txt); };
-    label('ILLINOIS', [-89.9, 39.2]);
-    label('INDIANA', [-86.2, 39.2]);
+    const stateG = svg.append('g');
+    stateG.selectAll('path').data(states).join('path').attr('d', path).attr('class', 'state');
+    const label = (txt, lonlat) => { const [x, y] = proj(lonlat); svg.append('text').attr('x', x).attr('y', y).attr('text-anchor', 'middle').attr('class', 'st-label').text(txt); };
+    // centered across each state's width at this latitude
+    label('ILLINOIS', [-89.2, 39.4]);
+    label('INDIANA', [-86.3, 39.4]);
 
     const [cx, cy] = proj([-87.63, 41.88]);
     svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 5).attr('class', 'city');
     svg.append('text').attr('x', cx - 10).attr('y', cy + 4).attr('class', 'city-label').attr('text-anchor', 'end').text('Chicago');
+
+    // Crop the drawing area to the two states so there is no empty band above or below
+    const bb = stateG.node().getBBox(), pad = 6;
+    svgEl.setAttribute('viewBox', [bb.x - pad, bb.y - pad, bb.width + pad * 2, bb.height + pad * 2].join(' '));
 
     drawn = true;
     light();
