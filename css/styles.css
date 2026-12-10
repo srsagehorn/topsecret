@@ -365,3 +365,9 @@ a.doc-row span:last-child { color: var(--brand); font-family: var(--head); font-
 /* Roof explorer: no transform easing while the page is scrolling, so the layers track the scroll smoothly */
 .roof.scrolling .layer { transition: filter .3s, opacity .3s; }
 .roof .layer { will-change: transform; }
+
+/* Home product cards: photo + logo only */
+.line-card .lc-top { height: 260px; }
+.line-card .lc-top img { max-width: 64%; max-height: 92px; }
+@media (max-width: 760px) { .line-card .lc-top { height: 200px; } }
+.ext-arrow { width: .8em; height: .8em; vertical-align: -.05em; margin-left: .15em; }
