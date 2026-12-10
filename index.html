@@ -1,31 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OuterShell Chicago | Commercial Roofing & Building Products Rep</title>
-<meta name="description" content="OuterShell Chicago is a manufacturers' representative for commercial roofing and building products, serving northern Illinois and northwest Indiana.">
-<!-- Keeps search engines from listing the site while it's a surprise. Delete this line at launch. -->
-<meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="OuterShell Chicago | Commercial Roofing & Building Products Rep">
-<meta property="og:description" content="OuterShell Chicago is a manufacturers' representative for commercial roofing and building products, serving northern Illinois and northwest Indiana.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="assets/video/chicago-sunset-poster.jpg">
-<meta name="theme-color" content="#000000">
-<!-- Tab icon: the browser picks the version that matches the visitor's light or dark mode -->
-<link rel="icon" type="image/png" href="assets/img/favicon-light.png" media="(prefers-color-scheme: light)">
-<link rel="icon" type="image/png" href="assets/img/favicon.png" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js');</script>
-</head>
-<body data-page="home">
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OuterShell Chicago | Commercial Roofing & Building Products Rep</title>
+  <meta name="description" content="OuterShell Chicago is a manufacturers' representative for commercial roofing and building products, serving northern Illinois and northwest Indiana.">
+  <!-- Keeps search engines from listing the site while it's a surprise. Delete this line at launch. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="OuterShell Chicago | Commercial Roofing & Building Products Rep">
+  <meta property="og:description" content="OuterShell Chicago is a manufacturers' representative for commercial roofing and building products, serving northern Illinois and northwest Indiana.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/video/chicago-sunset-poster.jpg">
+  <meta name="theme-color" content="#000000">
+<!-- Tab icon: black "S" for light mode, white "S" for dark mode. The script below picks one and switches if the mode changes. -->
+<link rel="icon" type="image/png" href="assets/img/favicon.png" id="favicon">
+<script>
+(function () {
+  var mq = window.matchMedia && matchMedia("(prefers-color-scheme: light)");
+  if (!mq) return;
+  function setIcon() {
+    var old = document.getElementById("favicon");
+    var link = document.createElement("link");
+    link.id = "favicon"; link.rel = "icon"; link.type = "image/png";
+    link.href = (mq.matches ? "assets/img/favicon-light.png" : "assets/img/favicon.png") + "?v=3";
+    old.parentNode.replaceChild(link, old);
+  }
+  setIcon();
+  if (mq.addEventListener) mq.addEventListener("change", setIcon); else if (mq.addListener) mq.addListener(setIcon);
+})();
+</script>
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header over-video" id="siteHeader">
-  <a class="logo-link" href="index.html" aria-label="OuterShell Chicago home"><img class="site-logo" src="assets/img/outershell-logo.png" alt="OuterShell Chicago" width="583" height="295"></a>
+  <a class="logo-link swap" href="index.html" aria-label="OuterShell Chicago home"><img class="site-logo" src="assets/img/outershell-logo.png" alt="OuterShell Chicago" width="583" height="295"><img class="site-logo logo-plain" src="assets/img/outershell-logo-plain.png" alt="" aria-hidden="true" width="583" height="295"></a>
   <nav class="main-nav" aria-label="Main">
     <div class="has-menu"><a href="carlisle-syntec.html">Product Lines ▾</a>
       <div class="dropdown"><a href="carlisle-syntec.html">Carlisle SynTec</a><a href="wausau-tile.html">Wausau Tile</a></div>
@@ -46,9 +60,6 @@
     <div class="hero-copy">
       <div class="eyebrow">Manufacturers' Representative · Chicagoland</div>
       <h1>Commercial roofing &amp; building systems, <span>from spec to rooftop.</span></h1>
-      <div class="hero-btns">
-        <a class="btn blue" href="contact.html#lunch-and-learn">Request a Lunch &amp; Learn</a>
-      </div>
     </div>
   </div>
 
