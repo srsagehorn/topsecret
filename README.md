@@ -9,6 +9,7 @@ A plain HTML/CSS/JavaScript website. There's no build step and nothing to instal
 | `index.html` | Home: skyline video, territory map, product lines, Lunch & Learn banner |
 | `carlisle-syntec.html` | Carlisle SynTec: 3D roof explorer, products, services, resources |
 | `wausau-tile.html` | Wausau Tile: product categories |
+| `drexel-metals.html` | Drexel Metals: product categories |
 | `team.html` | The Team: headshots, titles, phone, email, LinkedIn |
 | `contact.html` | Contact form (not connected yet) + Request a Lunch & Learn |
 | `404.html` | Page shown for broken links |
@@ -36,7 +37,7 @@ To use a custom domain later (like `outershell-chicago.com`), enter it under **S
 - [ ] **Real phone numbers.** `312-000-0000` is a placeholder in `team.html`, `contact.html`, and the phone menu / call button on every page. Search for `312-000-0000` **and** `+13120000000` (used in the tap-to-call links).
 - [ ] **Confirm the email addresses.** `info@`, `cdemro@`, `mkoralewski@` and `smurray@outershell-chicago.com` are used in `team.html` and `contact.html`.
 - [ ] **Connect the contact form.** Right now it shows "Thanks, we'll be in touch" and **sends nothing**. To make it deliver email, sign up for a form service such as [Formspree](https://formspree.io), then follow the comment above the form in `contact.html`.
-- [ ] **Manufacturer images.** The Carlisle and Wausau Tile product photos and the Carlisle logo load directly from those companies' websites. Confirm with them that OuterShell can use them (reps usually can). If they ever rename those files, the images will break, so saving copies into `assets/img` is more reliable.
+- [ ] **Manufacturer images.** The Carlisle, Wausau Tile and Drexel Metals product photos, and the Carlisle logo, load directly from those companies' websites. Confirm with them that OuterShell can use them (reps usually can). If they ever rename those files, the images will break, so saving copies into `assets/img` is more reliable.
 
 ## How the Lunch & Learn button works
 

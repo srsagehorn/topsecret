@@ -386,3 +386,17 @@ a.doc-row span:last-child { color: var(--brand); font-family: var(--head); font-
   .territory { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 96px; padding-bottom: 32px; box-sizing: border-box; }
   .territory .terr-grid { width: 100%; gap: 22px; }
 }
+
+/* Drexel Metals: third product line */
+.line-cards { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1050px) { .line-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .line-cards { grid-template-columns: 1fr; } }
+.lc-top.drexel img { border-radius: 2px; }
+.line-card:hover .lc-top.drexel img { filter: drop-shadow(0 0 14px rgba(110,162,255,.6)); }
+.mfr-logo.drexel img { border-radius: 2px; }
+.mfr-logo.drexel:hover img { transform: translateY(-2px); filter: drop-shadow(0 0 14px rgba(110,162,255,.6)); }
+/* Simple Drexel wordmark is wide and short: give it more width */
+.lc-top.drexel img { max-width: 78%; border-radius: 0; }
+.mfr-logo.drexel img { max-width: 340px; border-radius: 0; }
+/* Balance the Home logos: the Drexel wordmark is long and bold, so it gets a little less width */
+.line-card .lc-top.drexel img { max-width: 60%; }
