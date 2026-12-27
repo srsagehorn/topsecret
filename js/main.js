@@ -235,39 +235,60 @@ function quietVideo(file, onPlay, onStop, inUse) {
   const id = holder.dataset.vidyard, speed = +holder.dataset.speed || 1, slowSpeed = +holder.dataset.slowSpeed || speed;
   const ranges = text => text.split(',').map(c => c.split('-').map(Number));
   const clips = ranges(holder.dataset.clips || '0-Infinity'), slow = holder.dataset.slow ? ranges(holder.dataset.slow) : [];
-  holder.innerHTML = `<div class="ph-frame"><img class="vidyard-player-embed" src="${still.firstElementChild.src}" data-uuid="${id}" data-v="4" data-type="background" data-disable_analytics="1" alt=""></div>`;
+  // Starts muted, without controls, right at the first clip, so the manufacturer's logo intro is skipped from the start.
+  // This player always shows subtitles when muted, along its bottom edge; .ph-frame iframe in styles.css keeps them out of view.
+  holder.innerHTML = `<div class="ph-frame"><img class="vidyard-player-embed" src="${still.firstElementChild.src}" data-uuid="${id}" data-v="4" data-type="inline" data-muted="1" data-autoplay="1" data-hidden_controls="1" data-second="${clips[0][0]}" data-disable_analytics="1" alt=""></div>`;
   window.onVidyardAPI = v => v.api.addReadyListener((_, player) => {
     if (player.uuid !== id) return;
-    let clip = 0, jumping = 0, rate = 1, opening = 'waiting';
+    // Hold the opening frame before running, except on phones and tablets, where pausing and skipping back isn't reliable
+    let opening = matchMedia('(hover: hover)').matches ? 'waiting' : 'running';
+    let clip = 0, rate = 1, last = -1, ran = 0, asked = Date.now(), tries = 0, stopped = false;
     const pace = now => {
       const want = slow.some(([a, b]) => now >= a && now < b) ? slowSpeed : speed;
       if (want !== rate) player.setPlaybackSpeed(rate = want);
     };
-    // Dip to black, move to a clip, and come back once it is playing, so skipped parts never show
+    // Dip to black, move to a clip, and come back once it is really playing, so skipped parts never show
     const jump = to => {
       clip = to;
-      jumping = Date.now();
+      asked = Date.now();
+      ran = 0;
       holder.classList.add('cut');
       setTimeout(() => player.seek(clips[clip][0]), holder.classList.contains('on') ? 260 : 0);
     };
     player.on('timeupdate', t => {
       const now = typeof t === 'number' ? t : player.currentTime(), [from, to] = clips[clip];
-      if (opening === 'held') return;
+      if (opening === 'held' || stopped) return;
       pace(now);
-      // First time: hold on the frame the still shows, fade in over it, then run
-      if (opening === 'waiting' && now >= from && now < to) {
+      const step = now - last;
+      last = now;
+      if (now < from - 0.3 || now >= to) {
+        // Reached the end of this clip: on to the next. Anywhere else (like the logo intro) is covered at once.
+        if (!asked && now >= to && now < to + 2) jump((clip + 1) % clips.length);
+        else if (!asked) jump(clip);
+        return;
+      }
+      // Only count it as playing when the time moves forward by itself
+      ran = step > 0 && step < 1.5 ? ran + step : 0;
+      if (ran < 0.2) return;
+      asked = tries = 0;
+      if (opening === 'waiting') {
+        // First time: hold on the frame the still shows, fade in over it, then run
         opening = 'held';
         player.pause();
         player.seek(from);
         setTimeout(show, 350);
-        setTimeout(() => { opening = 'running'; player.play(); }, 1150);
-        return;
-      }
-      if (now >= from && now < to) { if (now > from + 0.15) { jumping = 0; show(); } }
-      else if (Date.now() - jumping > 1500) jump(now >= to ? (clip + 1) % clips.length : clip);
+        setTimeout(() => { opening = 'running'; last = -1; ran = 0; player.play(); }, 1150);
+      } else show();
     });
+    // If a phone hasn't got to the clip yet, ask again, waiting a little longer each time. After six tries keep the still photo.
+    const watch = setInterval(() => {
+      if (!asked || document.hidden || Date.now() - asked < 2500 + tries * 1500) return;
+      hide();
+      if (++tries > 6) { stopped = true; clearInterval(watch); player.pause(); return; }
+      player.play();
+      jump(clip);
+    }, 500);
     player.play();
-    if (clips[0][0]) jump(0);
   });
   const s = document.createElement('script');
   s.async = true;
@@ -288,7 +309,11 @@ function quietVideo(file, onPlay, onStop, inUse) {
     live.className = 'yt yt-live';
     live.cover = a;
     live.innerHTML = a.innerHTML;
-    frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`;
+    // Subtitles stay off, even when YouTube would turn them on by itself
+    const tell = message => frame.contentWindow && frame.contentWindow.postMessage(JSON.stringify(message), 'https://www.youtube-nocookie.com');
+    const noSubtitles = () => ['captions', 'cc'].forEach(name => tell({ event: 'command', func: 'unloadModule', args: [name] }));
+    frame.addEventListener('load', () => { tell({ event: 'listening', id: 1, channel: 'widget' }); [300, 1000, 2000, 4000].forEach(ms => setTimeout(noSubtitles, ms)); });
     frame.title = a.dataset.title;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;

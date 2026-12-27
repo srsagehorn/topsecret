@@ -460,6 +460,8 @@ a.doc-row span:last-child { color: var(--brand-light); font-family: var(--head);
 .ph-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,.8), rgba(0,0,0,.55) 55%, rgba(0,0,0,.45)), linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,0) 35%); }
 .ph-video > video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ph-frame { position: absolute; left: 50%; top: 50%; width: 100%; width: max(100cqw, 177.8cqh); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
+/* The player is taller than the picture: its subtitles and sound button land in the hidden strips above and below the video */
+.ph-frame iframe { top: -40% !important; height: 180% !important; }
 @media (max-width: 760px) { .pagehead.has-video { padding-top: 48px; padding-bottom: 48px; } }
 
 /* ---------- No play buttons: a phone that blocks autoplay shows a still picture (Home) or plain black instead ---------- */
@@ -861,3 +863,26 @@ main > section.lnl-home, main > section.lnl-burger { border-top: 0; }
 .dd-item.at { background: #1f5fe0; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .dd-btn svg { transition: none; } }
 @media (min-width: 1051px) { .dd-btn { padding-top: 6px; padding-bottom: 6px; } }
+
+/* ---------- Product pages: "OuterShell Presents" sits right above the manufacturer's logo (the logo is the page's h1) ---------- */
+.ph-brand .presents { margin-bottom: 10px; }
+.ph-brand h1 { margin: 0; line-height: 0; }
+.ph-brand .mfr-logo { display: inline-flex; justify-content: flex-start; padding: 0; }
+.ph-brand .mfr-logo img { width: 380px; max-width: 100%; max-height: 110px; object-position: left center; margin: 0; }
+@media (max-width: 760px) {
+  .pagehead.has-video { display: flex; align-items: center; min-height: 250px; }
+  .ph-brand { width: 100%; text-align: center; }
+  .ph-brand .presents { font-size: 13px; }
+  .ph-brand .mfr-logo img { width: 240px; max-height: 80px; object-position: center; }
+}
+/* Desktop and tablet: the logo sits on the right, with the text lined up over its left edge and the darker shading behind it */
+@media (min-width: 761px) {
+  .ph-brand { display: flex; flex-direction: column; align-items: flex-end; }
+  .ph-brand .presents, .ph-brand h1 { width: var(--logo, 380px); }
+  .ph-brand .mfr-logo img { max-width: none; }
+  .ph-brand .mfr-logo.carlisle img { margin-left: -17px; }
+  /* these two logo files have empty space on the right */
+  .ph-brand:has(.carlisle) { --logo: 345px; }
+  .ph-brand:has(.anchor) { --logo: 336px; }
+  .ph-video::after { background: linear-gradient(to left, rgba(0,0,0,.8), rgba(0,0,0,.55) 55%, rgba(0,0,0,.45)), linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,0) 35%); }
+}
