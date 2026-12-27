@@ -7,16 +7,18 @@ A plain HTML/CSS/JavaScript website. There's no build step and nothing to instal
 | File | What it is |
 |---|---|
 | `index.html` | Home: skyline video, territory map, product lines, Lunch & Learn banner |
-| `carlisle-syntec.html` | Carlisle SynTec: 3D roof explorer, products, services, resources |
+| `carlisle-syntec.html` | Carlisle SynTec: 3D roof explorer, products, resources |
 | `wausau-tile.html` | Wausau Tile: product categories |
 | `drexel-metals.html` | Drexel Metals: product categories |
+| `anchor-products.html` | Anchor Products: product categories and videos (played from Anchor's own YouTube channel) |
+| `services.html` | Services for architects, contractors and owners |
 | `team.html` | The Team: headshots, titles, phone, email, LinkedIn |
 | `contact.html` | Contact form (not connected yet) + Request a Lunch & Learn |
 | `404.html` | Page shown for broken links |
 | `css/styles.css` | All styling (colors, fonts, layout, phone layout) |
 | `js/main.js` | Phone menu, header, call button, fade-ins, contact form |
-| `js/map.js` | Territory map (the county list is at the top of this file) |
-| `js/roof.js` | Carlisle roof explorer (product names and descriptions) |
+| `js/map.js` | Territory map and its product line switch (the county lists are at the top of this file) |
+| `js/roof.js` | Carlisle roof explorer (the types and descriptions are in `carlisle-syntec.html`, under `roofTypes`) |
 | `assets/` | Logo, icons, headshots, Wausau logo, skyline video |
 
 ## Publish on GitHub Pages
@@ -33,11 +35,12 @@ To use a custom domain later (like `outershell-chicago.com`), enter it under **S
 
 ## Before the big reveal (launch checklist)
 
-- [ ] **Let search engines in.** Each `.html` file has a `<meta name="robots" content="noindex, nofollow">` line near the top so Google doesn't list the site while it's a surprise. Delete that line from all six files at launch.
+- [ ] **Let search engines in.** Each `.html` file has a `<meta name="robots" content="noindex, nofollow">` line near the top so Google doesn't list the site while it's a surprise. Delete that line from every page except `404.html` at launch.
+- [ ] **Web address for search engines.** If the site moves to its own domain, replace `https://srsagehorn.github.io/topsecret/` everywhere in the `.html` files, `sitemap.xml` and `robots.txt`. Then add the site to Google Search Console and submit `sitemap.xml`.
 - [ ] **Real phone numbers.** `312-000-0000` is a placeholder in `team.html`, `contact.html`, and the phone menu / call button on every page. Search for `312-000-0000` **and** `+13120000000` (used in the tap-to-call links).
 - [ ] **Confirm the email addresses.** `info@`, `cdemro@`, `mkoralewski@` and `smurray@outershell-chicago.com` are used in `team.html` and `contact.html`.
 - [ ] **Connect the contact form.** Right now it shows "Thanks, we'll be in touch" and **sends nothing**. To make it deliver email, sign up for a form service such as [Formspree](https://formspree.io), then follow the comment above the form in `contact.html`.
-- [ ] **Manufacturer images.** The Carlisle, Wausau Tile and Drexel Metals product photos, and the Carlisle logo, load directly from those companies' websites. Confirm with them that OuterShell can use them (reps usually can). If they ever rename those files, the images will break, so saving copies into `assets/img` is more reliable.
+- [ ] **Manufacturer images.** The Carlisle, Wausau Tile and Drexel Metals product photos, and the Carlisle logo, load directly from those companies' websites. Confirm with them that OuterShell can use them (reps usually can). The Anchor Products logo and photos are saved in `assets/img` and came from Carlisle's site and Anchor's press photos on rooferscoffeeshop.com; get Anchor's OK to use them too. If the others ever rename those files, the images will break, so saving copies into `assets/img` is more reliable.
 
 ## How the Lunch & Learn button works
 
@@ -48,3 +51,7 @@ The button on the Contact page is a `mailto:` link. It opens the visitor's own e
 - Skyline video: Pexels (free to use, no attribution required).
 - Fonts: Oswald and Source Sans 3 from Google Fonts.
 - Map data: US Census county boundaries via the `us-atlas` package, drawn with D3.
+
+Distributor pins on the home page map (names, addresses, phone numbers, pin nudges) are in the `DISTRIBUTORS` list at the top of `js/map.js`; their logos are in `assets/img/distributors/`.
+
+Product page title videos: Carlisle and Drexel stream from the manufacturers' Vidyard accounts (ids in each page's `.ph-video` tag; `data-clips` lists the seconds to play, `data-speed` slows it down, `data-slow` and `data-slow-speed` slow certain stretches more). Wausau plays five free Pexels clips one after another (`data-reel` lists them; `-540` files on computers, `-320` on phones): plaza 35272211, rooftop-patio 10238077, paved-square 5467033, rooftop-terrace 14928102, brick-plaza 40635960 (pexels.com/video/ plus the number). `still-*.jpg` is each video's first frame, shown while the video loads; the Carlisle and Drexel ones are frames from the manufacturers' videos.

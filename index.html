@@ -3,23 +3,46 @@
   <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OuterShell Chicago | Commercial Roofing & Building Products Rep</title>
-  <meta name="description" content="OuterShell Chicago is a manufacturers' representative for commercial roofing and building products, serving northern Illinois and northwest Indiana.">
+  <title>OuterShell Chicago | Commercial Roofing Manufacturers' Rep</title>
+  <meta name="description" content="Manufacturers' rep for Carlisle SynTec, Drexel Metals, Wausau Tile and Anchor Products, serving commercial roofing in northern Illinois and northwest Indiana.">
   <!-- Keeps search engines from listing the site while it's a surprise. Delete this line at launch. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta property="og:title" content="OuterShell Chicago | Commercial Roofing & Building Products Rep">
-  <meta property="og:description" content="OuterShell Chicago is a manufacturers' representative for commercial roofing and building products, serving northern Illinois and northwest Indiana.">
+  <meta property="og:title" content="OuterShell Chicago | Commercial Roofing Manufacturers' Rep">
+  <meta property="og:description" content="Manufacturers' rep for Carlisle SynTec, Drexel Metals, Wausau Tile and Anchor Products, serving commercial roofing in northern Illinois and northwest Indiana.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/video/chicago-sunset-poster.jpg">
+  <meta property="og:image" content="https://srsagehorn.github.io/topsecret/assets/video/chicago-sunset-poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Chicago skyline at sunset">
+  <meta property="og:url" content="https://srsagehorn.github.io/topsecret/">
+  <meta property="og:site_name" content="OuterShell Chicago">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://srsagehorn.github.io/topsecret/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://srsagehorn.github.io/topsecret/#organization","name":"OuterShell Chicago","url":"https://srsagehorn.github.io/topsecret/","logo":"https://srsagehorn.github.io/topsecret/assets/img/outershell-logo.png","description":"Manufacturers' rep for Carlisle SynTec, Drexel Metals, Wausau Tile and Anchor Products, serving commercial roofing in northern Illinois and northwest Indiana.","areaServed":["Northern Illinois","Northwest Indiana","Chicagoland"],"knowsAbout":["Commercial roofing","Rooftop anchors","EPDM roofing","TPO roofing","PVC roofing","Standing seam metal roofing","Architectural pavers","Precast concrete","Terrazzo"]},{"@type":"WebSite","name":"OuterShell Chicago","url":"https://srsagehorn.github.io/topsecret/","publisher":{"@id":"https://srsagehorn.github.io/topsecret/#organization"}}]}</script>
   <meta name="theme-color" content="#000000">
-<!-- Tab icon: white "S" with a dark outline, readable on light and dark browser tabs -->
-<link rel="icon" type="image/png" href="assets/img/favicon-outline.png?v=4">
+<!-- Tab icon: blue and white. Light mode adds a black outline around the "S"; dark mode has none. -->
+<link rel="icon" type="image/png" href="assets/img/favicon-outline.png?v=5" id="tabIcon">
+<script>
+  (function () {
+    var dark = matchMedia('(prefers-color-scheme: dark)');
+    function setIcon() {
+      var old = document.getElementById('tabIcon'), icon = old.cloneNode();
+      icon.href = 'assets/img/' + (dark.matches ? 'favicon.png' : 'favicon-outline.png') + '?v=5';
+      old.replaceWith(icon);
+    }
+    setIcon();
+    if (dark.addEventListener) dark.addEventListener('change', setIcon);
+  })();
+</script>
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1797004163">
+  <link rel="stylesheet" href="css/styles.css?v=1798339972">
   <script>document.documentElement.classList.add('js');</script>
+    <link rel="prefetch" as="image" href="assets/video/still-carlisle.jpg">
+  <link rel="prefetch" as="image" href="assets/video/still-drexel.jpg">
+  <link rel="prefetch" as="image" href="assets/video/still-wausau.jpg">
   </head>
   <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,8 +51,9 @@
   <nav class="main-nav" aria-label="Main">
     <a href="index.html" class="current" aria-current="page">Home</a>
     <div class="has-menu"><a href="carlisle-syntec.html">Product Lines ▾</a>
-      <div class="dropdown"><a href="carlisle-syntec.html">Carlisle SynTec</a><a href="wausau-tile.html">Wausau Tile</a><a href="drexel-metals.html">Drexel Metals</a></div>
+      <div class="dropdown"><a href="carlisle-syntec.html">Carlisle SynTec</a><a href="wausau-tile.html">Wausau Tile</a><a href="drexel-metals.html">Drexel Metals</a><a href="anchor-products.html">Anchor Products</a></div>
     </div>
+    <a href="services.html">Services</a>
     <a href="team.html">The Team</a>
     <a href="contact.html">Contact Us</a>
   </nav>
@@ -38,31 +62,44 @@
 
 <main id="main">
   <div class="hero-video">
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/video/chicago-sunset-poster.jpg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
       <source src="assets/video/chicago-sunset-720.mp4" type="video/mp4" media="(max-width: 800px)">
       <source src="assets/video/chicago-sunset-1080.mp4" type="video/mp4">
     </video>
+    <img class="hero-still" src="assets/video/chicago-sunset-poster.jpg" alt="" fetchpriority="high">
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <div class="eyebrow">Manufacturers' Representative · Chicagoland</div>
-      <h1>Commercial roofing &amp; building systems, <span>from spec to rooftop.</span></h1>
+      <h1>Commercial building systems <span>Expertise from start to finish</span></h1>
     </div>
   </div>
 
   <section class="territory" id="territory">
     <div class="wrap terr-grid">
       <div class="terr-map reveal">
-        <svg id="terrMap" viewBox="10 112 500 536" role="img" aria-label="Map of OuterShell's territory: 23 counties in northern Illinois and Lake, Porter and LaPorte counties in northwest Indiana"></svg>
+        <svg id="terrMap" viewBox="10 112 500 536" role="img" aria-label="Map of OuterShell's Carlisle SynTec territory: 23 counties in northern Illinois and Lake, Porter and LaPorte counties in northwest Indiana"></svg>
+        <div id="terrPins" class="terr-pins" hidden></div>
+        <button type="button" id="terrBack" class="terr-back" hidden>Back to full map</button>
+        <div id="terrInfo" class="terr-info" role="status" hidden></div>
         <div id="terrTip" class="terr-tip" aria-hidden="true"></div>
       </div>
       <div class="terr-copy reveal">
         <div class="eyebrow light">Our territory</div>
-        <h2>Northern Illinois &amp; Northwest Indiana</h2>
+        <div class="terr-switch" role="group" aria-label="Show territory for">
+          <button type="button" data-territory="carlisle" aria-pressed="true">Carlisle</button>
+          <button type="button" data-territory="wausau" aria-pressed="false">Wausau</button>
+          <button type="button" data-territory="drexel" aria-pressed="false">Drexel</button>
+          <button type="button" data-territory="anchor" aria-pressed="false">Anchor</button>
+        </div>
+        <h2 id="terrTitle" aria-live="polite">Northern Illinois &amp; Northwest Indiana</h2>
         <div class="legend">
-          <span><i style="background:var(--brand)"></i>OuterShell territory</span>
+          <span><i style="background:var(--terr)"></i><span class="os"><span>Outer</span>Shell</span> territory</span>
           <span><i style="background:#262a31"></i>Outside territory</span>
         </div>
-        <a class="btn blue" style="margin-top:18px" href="contact.html">Contact us</a>
+        <div class="terr-dist" id="terrDist">
+          <button type="button" class="btn outline-light" data-dist="carlisle" aria-pressed="false">Carlisle distributor locations</button>
+          <button type="button" class="btn outline-light" data-dist="drexel" aria-pressed="false" hidden>Drexel distributor locations</button>
+        </div>
       </div>
     </div>
   </section>
@@ -80,29 +117,43 @@
         <a class="line-card reveal" href="drexel-metals.html">
           <div class="lc-top drexel" style="--bg:url('https://www.drexmet.com/wp-content/uploads/2023/02/blue-drexel-roof.png')"><img src="assets/img/drexel-metals-logo.png" alt="Drexel Metals"></div>
         </a>
+        <a class="line-card reveal" href="anchor-products.html">
+          <div class="lc-top anchor"><img src="assets/img/anchor-products-logo-reversed.png" alt="Anchor Products"></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="lnl-band reveal">
-    <div><h2>Bring continuing education to your office.</h2><p>We'll bring lunch and an accredited presentation on commercial roofing systems.</p></div>
-    <a class="btn white" href="contact.html#lunch-and-learn">Request a Lunch &amp; Learn</a>
+  <section class="lnl-home reveal">
+    <div class="lnl-top">
+      <div class="eyebrow">Lunch &amp; Learn</div>
+      <h2>Lunch is on us.</h2>
+      <p>We'll come to your office with lunch and an accredited presentation on commercial roofing systems.</p>
+      <a class="btn white" href="contact.html#lunch-and-learn">Request a Lunch &amp; Learn</a>
+      <div class="lnl-sky" aria-hidden="true"></div>
+    </div>
+    <div class="lnl-cards">
+      <a href="contact.html#lunch-and-learn"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.500 15.500l2.500 2.500 4.500-4.500"/></svg><b>You pick the day</b><span>We come to your office</span></a>
+      <a href="contact.html#lunch-and-learn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5s1.500-6 3-6z"/></svg><b>We bring lunch</b><span>For the whole team</span></a>
+      <a href="contact.html#lunch-and-learn"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.500 14L7 21.500l5-2.500 5 2.500-1.500-7.500M9.500 9l2 2 3.500-3.500"/></svg><b>You earn credit</b><span>Accredited presentation</span></a>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="sf-main">
-    <a class="logo-link" href="index.html" aria-label="OuterShell Chicago home"><img class="site-logo" src="assets/img/outershell-logo.png" alt="OuterShell Chicago" width="583" height="295"></a>
+    <a class="logo-link" href="index.html" aria-label="OuterShell Chicago home"><img class="site-logo" src="assets/img/outershell-logo-no-skyline.png" alt="OuterShell Chicago" width="542" height="142"></a>
     <nav class="main-nav" aria-label="Footer">
     <a href="index.html" class="current" aria-current="page">Home</a>
     <div class="has-menu"><a href="carlisle-syntec.html">Product Lines ▴</a>
-      <div class="dropdown up"><a href="carlisle-syntec.html">Carlisle SynTec</a><a href="wausau-tile.html">Wausau Tile</a><a href="drexel-metals.html">Drexel Metals</a></div>
+      <div class="dropdown up"><a href="carlisle-syntec.html">Carlisle SynTec</a><a href="wausau-tile.html">Wausau Tile</a><a href="drexel-metals.html">Drexel Metals</a><a href="anchor-products.html">Anchor Products</a></div>
     </div>
+    <a href="services.html">Services</a>
     <a href="team.html">The Team</a>
     <a href="contact.html">Contact Us</a>
   </nav>
   </div>
-  <div class="sf-bottom">© <span id="year">2026</span> OuterShell Chicago</div>
+  <div class="sf-bottom">© <span id="year">2026</span> <span class="os"><span>Outer</span>Shell</span> Chicago</div>
 </footer>
 
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
@@ -112,6 +163,8 @@
   <a class="sub" href="carlisle-syntec.html">Carlisle SynTec</a>
   <a class="sub" href="wausau-tile.html">Wausau Tile</a>
   <a class="sub" href="drexel-metals.html">Drexel Metals</a>
+  <a class="sub" href="anchor-products.html">Anchor Products</a>
+  <a href="services.html">Services</a>
   <a href="team.html">The Team</a>
   <a href="contact.html">Contact Us</a>
   <a class="mm-call" href="tel:+13120000000">Call 312-000-0000</a>
@@ -120,7 +173,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-<script src="js/map.js?v=1796930091"></script>
-<script src="js/main.js?v=1796926340"></script>
+<script src="js/map.js?v=1798339972"></script>
+<script src="js/main.js?v=1798337963"></script>
 </body>
 </html>
