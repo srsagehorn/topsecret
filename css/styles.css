@@ -298,40 +298,25 @@ a.doc-row span:last-child { color: var(--brand-light); font-family: var(--head);
 .doc-head { font-family: var(--head); font-weight: 500; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #8fa4c4; border-bottom: 1px solid var(--panel-line); }
 @media (max-width: 760px) { .doc-row { grid-template-columns: 1fr auto; padding: 12px 14px; } .doc-row span:nth-child(2) { display: none; } }
 
-/* ---------- Team: photos sit across the line between black and white ---------- */
-.team-section { --pad: 44px; --gap: 24px; position: relative; margin-top: -1px; border: 0; background: linear-gradient(var(--night) 0 12px, #fff 12px); color: #000; padding: var(--pad) 40px 72px; overflow: hidden; }
-.tcards { position: relative; z-index: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
-/* the black reaches exactly halfway down the square photos at any width (padding is measured from the grid's width) */
-.tcards::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; top: calc(-1 * var(--pad) - 1px); height: 0; padding-top: calc((100% - 2 * var(--gap)) / 6 + var(--pad) + 1px); background: var(--night); }
-.tcard img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; display: block; filter: grayscale(1) contrast(1.08); transition: filter .4s; }
-@media (hover: hover) { .tcard:hover img { filter: none; } }
-.tcard-info { padding-top: 18px; }
-.tcard-info h2 { font-size: 26px; margin: 0; }
-.tcard-info .role { font-family: var(--head); font-weight: 700; color: #1f5fe0; letter-spacing: .08em; text-transform: uppercase; font-size: 16px; margin-bottom: 12px; }
-.tcard-info .contact-lines { align-items: flex-start; font-size: 16px; margin: 0 0 12px; }
-.tcard-info .contact-lines a { color: #222; overflow-wrap: anywhere; }
-.tcard-info .contact-lines a:hover, .tcard-info .contact-lines i { color: #1f5fe0; }
-.tcard-info .li { color: #1f5fe0; font-family: var(--head); letter-spacing: .06em; font-size: 15px; text-decoration: none; }
+/* ---------- Team page: tall black and white photos with the name and title on them, contact details underneath ---------- */
+.team-section { border: 0; margin-top: -1px; background: var(--night); padding: 20px 40px 72px; }
+.tcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tcard { container-type: inline-size; }
+.tcard-photo { position: relative; overflow: hidden; border-radius: 8px 8px 0 0; }
+/* the photo itself fades out at the bottom, so there is no edge or line where it meets the black page */
+.tcard-photo img { -webkit-mask-image: linear-gradient(#000 40%, rgba(0,0,0,.38) 70%, transparent 98%); mask-image: linear-gradient(#000 40%, rgba(0,0,0,.38) 70%, transparent 98%); width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; display: block; filter: grayscale(1) contrast(1.08); }
+.tcard-name { position: absolute; z-index: 1; left: 6%; right: 6%; bottom: 20px; }
+.tcard-name h2 { margin: 0 0 4px; color: #fff; font-size: clamp(20px, 7.2cqw, 27px); line-height: 1.2; white-space: nowrap; }
+.tcard-name .role { font-family: var(--head); font-weight: 500; color: #6ea2ff; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; }
+.tcard-info { padding: 16px 0 0 6%; }
+.tcard-info .contact-lines { align-items: flex-start; gap: 6px; font-size: min(16px, 5.2cqw); /* keeps the longest email on one line */ margin: 0 0 12px; }
+.tcard-info .contact-lines a { color: #fff; }
+.tcard-info .contact-lines a:hover { color: #6ea2ff; }
+.tcard-info .li { color: #6ea2ff; font-family: var(--head); letter-spacing: .06em; font-size: 15px; text-decoration: none; }
 .tcard-info .li:hover { text-decoration: underline; }
-@media (max-width: 1050px) { .tcard-info h2 { font-size: 22px; } .tcard-info .contact-lines { font-size: 14px; } }
-@media (max-width: 900px) and (min-width: 761px) { .tcard-info .contact-lines { font-size: min(13px, 1.5vw); } .tcard-info .contact-lines i { margin-right: 4px; } }
 @media (max-width: 760px) {
-  .team-section { --pad: 24px; padding: var(--pad) 20px 48px; }
+  .team-section { padding: 8px 20px 48px; }
   .tcards { grid-template-columns: 1fr; gap: 40px; max-width: 420px; margin: 0 auto; }
-  .tcards::before { padding-top: calc(50% + var(--pad) + 1px); }
-  .tcard-info h2 { font-size: 26px; } .tcard-info .contact-lines { font-size: 16px; gap: 8px; }
-}
-@media (prefers-reduced-motion: reduce) { .tcard img { transition: none; } }
-/* the name sits in a small blue box across the bottom edge of the photo; the rest lines up with the box's left edge */
-.tcard { container-type: inline-size; --box: 60%; }
-.tcard-info { padding-top: 0; padding-left: calc((100% - var(--box)) / 2); }
-.tcard-info h2 { position: relative; z-index: 1; box-sizing: border-box; width: calc(100cqw * .6); margin: -25px 0 16px; padding: 13px 6px; background: #1f5fe0; color: #fff; font-size: clamp(13px, 4.8cqw, 18px); font-weight: 400; line-height: 1.2; letter-spacing: .14em; text-indent: .14em; text-align: center; white-space: nowrap; }
-.tcard-info .contact-lines { font-size: min(16px, 4.4cqw); } /* keeps the longest email on one line */
-/* tablet: narrow cards, so the box starts closer to the photo's edge to leave room for the emails */
-@media (max-width: 1050px) and (min-width: 761px) {
-  .tcard-info { padding-left: 6%; }
-  .tcard-info .contact-lines { font-size: min(14px, 5.2cqw); }
-  .tcard-info h2 { width: 72cqw; padding: 10px 4px; margin-top: -20px; letter-spacing: .08em; text-indent: .08em; }
 }
 
 /* ---------- Phone tweaks: centered manufacturer logos ---------- */
@@ -396,7 +381,6 @@ a.doc-row span:last-child { color: var(--brand-light); font-family: var(--head);
 /* Illinois-only territory: Indiana fades out, Illinois slides to the center */
 .in-state { transition: opacity .5s ease, fill .5s ease; }
 .il-only .in-state { opacity: 0; pointer-events: none; }
-.il-only .legend > span:nth-child(2) { visibility: hidden; }
 
 /* ---------- Product box (opens from a product card) ----------
    Centered with top/translate and no bottom edge, so it is always only as tall as its content. */
@@ -681,12 +665,11 @@ main > .soft, main > .soft + section { border-top: 0; }
 .lnl-top > :not(.lnl-sky) { position: relative; z-index: 1; }
 .lnl-sky { position: absolute; right: 0; bottom: 0; width: 50%; aspect-ratio: 892.3 / 325.7; background: url(../assets/img/chicago-skyline.svg) center bottom / 100% auto no-repeat; opacity: .36; }
 .lnl-cards { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.lnl-cards a { display: grid; grid-template-columns: 50px 1fr; gap: 2px 18px; align-items: center; padding: 20px 22px; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; background: #1a45b0; color: #fff; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
-.lnl-cards a:hover { background: #123690; border-color: #fff; transform: translateY(-3px); }
+.lnl-cards > div { display: grid; grid-template-columns: 50px 1fr; gap: 2px 18px; align-items: center; padding: 20px 22px; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; background: #1a45b0; color: #fff; }
 .lnl-cards svg { grid-row: 1 / 3; width: 50px; height: 50px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .lnl-cards b { font: 500 20px/1.2 var(--head); text-transform: uppercase; align-self: end; }
 .lnl-cards span { font-size: 15px; align-self: start; }
-.lnl-cards a:focus-visible, .lnl-home .btn:focus-visible, .lnl-burger .btn:focus-visible { outline-color: #fff; }
+.lnl-home .btn:focus-visible, .lnl-burger .btn:focus-visible { outline-color: #fff; }
 /* Carlisle: a burger labeled like a roof; the layers stack up when it scrolls into view */
 .lnl-burger { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-top: 20px; padding-bottom: 20px; }
 .lnl-burger h2 { max-width: 400px; }
@@ -696,7 +679,7 @@ main > .soft, main > .soft + section { border-top: 0; }
 .js .lnl-burger .bt { opacity: 0; transition: opacity .5s ease 1.4s; }
 .js .lnl-burger.in-view .bl, .js .lnl-burger.in-view .bt { opacity: 1; transform: none; }
 @media (max-width: 1050px) {
-  .lnl-cards a { grid-template-columns: 38px 1fr; padding: 16px; gap: 2px 12px; }
+  .lnl-cards > div { grid-template-columns: 38px 1fr; padding: 16px; gap: 2px 12px; }
   .lnl-cards svg { width: 38px; height: 38px; }
   .lnl-cards b { font-size: 17px; }
   .lnl-burger text { font-size: 21px; letter-spacing: .03em; }
@@ -707,11 +690,11 @@ main > .soft, main > .soft + section { border-top: 0; }
   .lnl-top { padding-bottom: 0; }
   .lnl-sky { position: static; width: 100%; margin-top: 16px; }
   .lnl-cards { grid-template-columns: 1fr; gap: 10px; }
-  .lnl-cards a { padding: 13px 16px; }
+  .lnl-cards > div { padding: 13px 16px; }
   .lnl-burger { flex-direction: column; align-items: flex-start; gap: 26px; }
   .lnl-burger svg { flex: none; width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .js .lnl-burger .bl, .js .lnl-burger .bt { opacity: 1; transform: none; transition: none; } .lnl-cards a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .js .lnl-burger .bl, .js .lnl-burger .bt { opacity: 1; transform: none; transition: none; } }
 
 /* No lines around images or videos: photo cards and video covers have no border.
    The home cards still light up in their brand color on hover (drawn as a shadow, not a border). */
