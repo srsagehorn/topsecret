@@ -82,22 +82,6 @@
   }
 })();
 
-/* Team cards: tap to open on phones (hover does it on computers) */
-(function () {
-  'use strict';
-  const cards = document.querySelectorAll('.tcard');
-  if (!cards.length) return;
-  const toggle = card => {
-    const open = !card.classList.contains('open');
-    cards.forEach(c => { c.classList.remove('open'); c.setAttribute('aria-expanded', 'false'); });
-    if (open) { card.classList.add('open'); card.setAttribute('aria-expanded', 'true'); }
-  };
-  cards.forEach(card => {
-    card.addEventListener('click', e => { if (!e.target.closest('a')) toggle(card); });
-    card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); toggle(card); } });
-  });
-})();
-
 /* Product cards: open a box with a short description, a link to the manufacturer and a Contact us button.
    The text lives on each card in the page (data-more and data-points). */
 (function () {
@@ -313,4 +297,59 @@ function quietVideo(file, onPlay, onStop, inUse) {
     a.replaceWith(live);
     frame.focus();
   }));
+})();
+
+/* Contact form drop-down: a clean list for people using a mouse. The real <select> stays in the page and keeps the
+   answer; phones and tablets show it and use their own picker. */
+(function () {
+  'use strict';
+  const select = document.querySelector('#contactForm select[name="product_line"]');
+  if (!select) return;
+  const name = select.closest('.field').querySelector('span').textContent;
+  const opts = [...select.options];
+  const dd = document.createElement('div');
+  dd.className = 'dd';
+  dd.innerHTML = `<button class="dd-btn" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ddList"><b></b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-list" id="ddList" role="listbox" hidden></div>`;
+  const btn = dd.querySelector('.dd-btn'), text = dd.querySelector('b'), list = dd.querySelector('.dd-list');
+  list.setAttribute('aria-label', name);
+  const items = opts.map((o, i) => {
+    const el = document.createElement('div');
+    el.className = 'dd-item'; el.id = 'ddItem' + i; el.setAttribute('role', 'option'); el.textContent = o.text;
+    list.append(el);
+    return el;
+  });
+  let at = 0;
+  const mark = i => { at = i; items.forEach((el, n) => el.classList.toggle('at', n === i)); btn.setAttribute('aria-activedescendant', items[i].id); };
+  const sync = () => {
+    text.textContent = opts[select.selectedIndex].text;
+    btn.setAttribute('aria-label', name + ': ' + text.textContent);
+    items.forEach((el, n) => el.setAttribute('aria-selected', String(n === select.selectedIndex)));
+  };
+  const show = open => {
+    list.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) mark(select.selectedIndex); else btn.removeAttribute('aria-activedescendant');
+  };
+  const pick = i => { select.selectedIndex = i; select.dispatchEvent(new Event('change', { bubbles: true })); show(false); };
+  btn.addEventListener('click', e => { e.preventDefault(); show(list.hidden); });
+  btn.addEventListener('blur', () => show(false));
+  list.addEventListener('mousedown', e => e.preventDefault()); // keeps focus on the button while choosing
+  list.addEventListener('mousemove', e => { const i = items.indexOf(e.target); if (i >= 0 && i !== at) mark(i); });
+  list.addEventListener('click', e => { e.preventDefault(); const i = items.indexOf(e.target); if (i >= 0) pick(i); });
+  btn.addEventListener('keydown', e => {
+    const open = !list.hidden, k = e.key, last = items.length - 1;
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!open) show(true); else mark(Math.max(0, Math.min(last, at + (k === 'ArrowDown' ? 1 : -1)))); }
+    else if (open && (k === 'Home' || k === 'End')) { e.preventDefault(); mark(k === 'Home' ? 0 : last); }
+    else if (open && (k === 'Enter' || k === ' ')) { e.preventDefault(); pick(at); }
+    else if (open && k === 'Escape') { e.preventDefault(); show(false); }
+    else if (k.length === 1 && k !== ' ' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const i = opts.findIndex(o => o.text.toLowerCase().startsWith(k.toLowerCase()));
+      if (i >= 0) { if (!open) show(true); mark(i); }
+    }
+  });
+  select.addEventListener('change', sync);
+  select.form.addEventListener('reset', () => setTimeout(sync));
+  select.after(dd);
+  select.classList.add('has-dd');
+  sync();
 })();
