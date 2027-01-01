@@ -64,7 +64,7 @@
     document.dispatchEvent(new Event('territory:visible'));
   }
 
-  // ---- Contact form: NOT CONNECTED. Shows a thank-you message and sends nothing. ----
+  // ---- Contact form: opens an email to Chris, filled in, in the visitor's own email app. They press send; the site sends nothing. ----
   const form = document.getElementById('contactForm');
   if (form) {
     // A "Request a quote" link can pick the product line: contact.html?product=Carlisle+SynTec
@@ -74,11 +74,19 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      const v = name => form.elements[name].value.trim();
+      const lines = [v('message'), '', 'Name: ' + v('name')];
+      [['Company', 'company'], ['Email', 'email'], ['Phone', 'phone'], ['Product line', 'product_line']].forEach(([label, name]) => { if (v(name)) lines.push(label + ': ' + v(name)); });
+      const thanks = form.nextElementSibling, mail = thanks.querySelector('.form-mail');
+      mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent('Website message from ' + v('name'))
+        + '&body=' + encodeURIComponent(lines.join('\n').replace(/\r?\n/g, '\r\n'));
       form.classList.add('sent');
-      form.reset();
-      const thanks = form.nextElementSibling;
-      if (thanks) { thanks.setAttribute('tabindex', '-1'); thanks.focus(); }
+      thanks.setAttribute('tabindex', '-1');
+      thanks.focus();
+      mail.click();
     });
+    // What they typed stays put, in case no email app opened
+    document.querySelector('.form-back').addEventListener('click', () => { form.classList.remove('sent'); form.elements.message.focus(); });
   }
 })();
 

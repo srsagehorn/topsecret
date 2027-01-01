@@ -13,7 +13,7 @@ A plain HTML/CSS/JavaScript website. There's no build step and nothing to instal
 | `anchor-products.html` | Anchor Products: product categories and videos (played from Anchor's own YouTube channel) |
 | `services.html` | Services for architects, contractors and owners |
 | `team.html` | The Team: headshots, titles, phone, email, LinkedIn |
-| `contact.html` | Contact form (not connected yet) + Request a Lunch & Learn |
+| `contact.html` | Contact form (opens an email to Chris) + Request a Lunch & Learn |
 | `404.html` | Page shown for broken links |
 | `css/styles.css` | All styling (colors, fonts, layout, phone layout) |
 | `js/main.js` | Phone menu, header, call button, fade-ins, contact form |
@@ -38,13 +38,13 @@ To use a custom domain later (like `outershell-chicago.com`), enter it under **S
 - [ ] **Let search engines in.** Each `.html` file has a `<meta name="robots" content="noindex, nofollow">` line near the top so Google doesn't list the site while it's a surprise. Delete that line from every page except `404.html` at launch.
 - [ ] **Web address for search engines.** If the site moves to its own domain, replace `https://srsagehorn.github.io/topsecret/` everywhere in the `.html` files, `sitemap.xml` and `robots.txt`. Then add the site to Google Search Console and submit `sitemap.xml`.
 - [ ] **Real phone numbers.** `312-000-0000` is a placeholder in `team.html`, `contact.html`, and the phone menu / call button on every page. Search for `312-000-0000` **and** `+13120000000` (used in the tap-to-call links).
-- [ ] **Confirm the email addresses.** `info@`, `cdemro@`, `mkoralewski@` and `smurray@outershell-chicago.com` are used in `team.html` and `contact.html`.
-- [ ] **Connect the contact form.** Right now it shows "Thanks, we'll be in touch" and **sends nothing**. To make it deliver email, sign up for a form service such as [Formspree](https://formspree.io), then follow the comment above the form in `contact.html`.
+- [ ] **Confirm the email addresses.** `chris.demro@`, `mitch.koralewski@` and `sarah.murray@outershellchicago.com` are used in `team.html`. The request buttons on the home, Services and Contact pages all go to Chris.
+- [ ] **Contact form.** It opens an email to Chris in the visitor's own email app, already filled in; they press send. To have the site deliver messages by itself instead, sign up for a form service such as [Formspree](https://formspree.io) and see the comment above the form in `contact.html`.
 - [ ] **Manufacturer images.** The Carlisle, Wausau Tile and Drexel Metals product photos, and the Carlisle logo, load directly from those companies' websites. Confirm with them that OuterShell can use them (reps usually can). The Anchor Products logo and photos are saved in `assets/img` and came from Carlisle's site and Anchor's press photos on rooferscoffeeshop.com; get Anchor's OK to use them too. If the others ever rename those files, the images will break, so saving copies into `assets/img` is more reliable.
 
 ## How the Lunch & Learn button works
 
-The button on the Contact page is a `mailto:` link. It opens the visitor's own email app with a request to `info@outershell-chicago.com` already drafted. Nothing is sent until the visitor presses Send. To change the drafted text, edit that link in `contact.html` (the text is URL-encoded, e.g. `%20` is a space).
+The button on the Contact page is a `mailto:` link. It opens the visitor's own email app with a request to `chris.demro@outershellchicago.com` already drafted. Nothing is sent until the visitor presses Send. To change the drafted text, edit that link in `contact.html` (the text is URL-encoded, e.g. `%20` is a space).
 
 ## Credits
 

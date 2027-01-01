@@ -46,6 +46,8 @@ section { padding: 56px 40px; }
 .btn.blue:hover { box-shadow: 0 8px 26px rgba(31,111,255,.5); transform: translateY(-2px); }
 .btn.white { background: #fff; border-color: #fff; color: var(--brand-dark); }
 .btn.white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.btn.black { background: #000; border-color: #000; color: #fff; }
+.btn.black:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.45); }
 .btn.outline-light { border-color: rgba(255,255,255,.7); color: #fff; }
 .btn.outline-light:hover { background: #fff; color: #000; }
 .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; }
@@ -494,6 +496,9 @@ video::-webkit-media-controls, video::-webkit-media-controls-start-playback-butt
 
 /* Services page: a blueprint. Buttons switch between the three groups, and each one draws its own sketch */
 .blueprint { --bp: #0a2a66; color: #fff; background-color: var(--bp); background-size: 28px 28px; background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); padding-bottom: 72px; }
+.svc-req { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 28px; }
+.svc-req .btn { font-size: 17px; padding: 15px 30px; }
+@media (max-width: 760px) { .svc-req { gap: 10px; margin-bottom: 20px; } .svc-req .btn { flex: 1 1 0; font-size: 14px; letter-spacing: .03em; padding: 14px 6px; } }
 .svc-switch { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 40px; background: var(--bp); border: 1px solid rgba(255,255,255,.55); }
 html:not(.js) .svc-switch { display: none; } /* without scripts, all three groups simply show */
 .svc-switch button { font: 500 17px/1.2 var(--head); letter-spacing: .05em; text-transform: uppercase; color: #fff; background: transparent; border: 0; border-radius: 0; padding: 18px 12px; cursor: pointer; transition: background .2s, color .2s; }
@@ -816,12 +821,14 @@ main > section.lnl-home, main > section.lnl-burger { border-top: 0; }
 .contact-city .field input:focus, .contact-city .field select:focus, .contact-city .field textarea:focus { border-bottom-color: #6ea2ff; box-shadow: 0 2px 0 #6ea2ff; }
 .contact-city .form-thanks { --mid: #cfd5dd; background: none; color: #fff; border: 0; padding: 0; }
 .contact-city .form-thanks:focus { outline: none; }
+.contact-city .form-thanks a:not(.btn):not(.card) { color: #fff; text-decoration: underline; }
+.form-back { margin-top: 22px; }
 .contact-city .form-thanks .os { color: #fff; }
 .contact-city .form-thanks .os > span { color: #6ea2ff; }
 .contact-city .office { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
 .contact-city .office .office-name { color: #fff; font-size: 30px; line-height: 1.2; margin-bottom: 12px; }
 .contact-city .office p { margin: 0 0 12px; }
-.contact-city .office a[href]:not(.btn):not(.card) { color: #fff; font-size: 20px; }
+.contact-city .office a[href]:not(.btn):not(.card) { color: #fff; font-size: min(20px, 5vw); }
 .contact-city .office a[href]:not(.btn):not(.card):hover { text-decoration: underline; }
 /* Phone and tablet: the form is on black, with a slanted edge down to the photo and contact info */
 @media (max-width: 1050px) {
