@@ -19,9 +19,12 @@
   const TERRITORIES = {
     carlisle: north('Carlisle SynTec'),
     wausau: {
-      title: 'Illinois',
-      label: "Map of OuterShell's Wausau Tile territory: all of Illinois",
-      counties: { '17': 'ALL' }
+      title: 'Northern Illinois',
+      label: "Map of OuterShell's Wausau Tile territory: 21 counties in northern Illinois",
+      counties: {
+        '17': ['Boone', 'Bureau', 'Carroll', 'Cook', 'DeKalb', 'DuPage', 'Grundy', 'Henry', 'Jo Daviess', 'Kane', 'Kendall', 'Lake', 'LaSalle', 'Lee',
+               'McHenry', 'Ogle', 'Rock Island', 'Stephenson', 'Whiteside', 'Will', 'Winnebago']
+      }
     },
     drexel: north('Drexel Metals'),
     anchor: north('Anchor Products')
