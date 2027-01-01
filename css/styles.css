@@ -822,7 +822,10 @@ main > section.lnl-home, main > section.lnl-burger { border-top: 0; }
 .contact-city .form-thanks { --mid: #cfd5dd; background: none; color: #fff; border: 0; padding: 0; }
 .contact-city .form-thanks:focus { outline: none; }
 .contact-city .form-thanks a:not(.btn):not(.card) { color: #fff; text-decoration: underline; }
-.form-back { margin-top: 22px; }
+.contact-city .form-thanks h3 { font-size: 32px; }
+.form-thanks .ft-main { font-size: 21px; margin: 0 0 22px; }
+.form-thanks .ft-note { font-size: 16px; margin: 0; }
+@media (max-width: 760px) { .contact-city .form-thanks h3 { font-size: min(27px, 6.5vw); } }
 .contact-city .form-thanks .os { color: #fff; }
 .contact-city .form-thanks .os > span { color: #6ea2ff; }
 .contact-city .office { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.6); }

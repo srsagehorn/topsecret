@@ -85,8 +85,6 @@
       thanks.focus();
       mail.click();
     });
-    // What they typed stays put, in case no email app opened
-    document.querySelector('.form-back').addEventListener('click', () => { form.classList.remove('sent'); form.elements.message.focus(); });
   }
 })();
 
