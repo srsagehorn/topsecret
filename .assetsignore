@@ -1,0 +1,13 @@
+# Files Cloudflare should not publish on outershellchicago.com (same format as .gitignore)
+README.md
+wrangler.jsonc
+package.json
+package-lock.json
+.assetsignore
+.gitignore
+.git
+.github
+.claude
+.wrangler
+.DS_Store
+node_modules
